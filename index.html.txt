@@ -1,0 +1,3388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Quantix — a fast, elegant and powerful calculator.">
+
+<title>Quantix — Calculator</title>
+
+<style>
+/* =========================================================
+   QUANTIX V3
+   Premium / Minimal Calculator
+   ========================================================= */
+
+:root{
+    --bg:#080b14;
+    --bg2:#0d1220;
+
+    --surface:rgba(18,24,40,.86);
+    --surface2:#151c2d;
+    --surface3:#1b2438;
+
+    --key:#1b2436;
+    --key-hover:#253149;
+    --key-pressed:#303d57;
+
+    --text:#f7f9ff;
+    --muted:#8792a8;
+
+    --accent:#756cff;
+    --accent2:#9c96ff;
+
+    --danger:#ff607d;
+    --success:#4fd5a5;
+
+    --border:rgba(255,255,255,.075);
+
+    --radius:26px;
+
+    --shadow:
+        0 35px 100px rgba(0,0,0,.42);
+
+    --ease:
+        cubic-bezier(.2,.8,.2,1);
+}
+
+body.light{
+    --bg:#eef2f8;
+    --bg2:#f7f9fc;
+
+    --surface:rgba(255,255,255,.9);
+    --surface2:#f4f6fa;
+    --surface3:#e9edf4;
+
+    --key:#e9edf4;
+    --key-hover:#dfe5ef;
+    --key-pressed:#d3dbe8;
+
+    --text:#151a27;
+    --muted:#6e7789;
+
+    --border:rgba(0,0,0,.075);
+
+    --shadow:
+        0 30px 80px rgba(30,45,75,.15);
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+button,
+select{
+    font:inherit;
+}
+
+button{
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    color:var(--text);
+
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(117,108,255,.18),
+            transparent 31%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(52,190,255,.09),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            var(--bg),
+            var(--bg2)
+        );
+
+    transition:
+        background .4s ease,
+        color .3s ease;
+
+    overflow-x:hidden;
+}
+
+
+/* =========================================================
+   APP
+   ========================================================= */
+
+.app{
+    width:min(1120px,100%);
+
+    min-height:700px;
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0,1fr)
+        300px;
+
+    background:var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        32px;
+
+    box-shadow:
+        var(--shadow);
+
+    backdrop-filter:
+        blur(30px);
+
+    -webkit-backdrop-filter:
+        blur(30px);
+
+    overflow:hidden;
+
+    animation:
+        appEnter .55s var(--ease);
+}
+
+@keyframes appEnter{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(18px)
+            scale(.985);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.main{
+    min-width:0;
+    padding:28px;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:15px;
+
+    color:white;
+
+    font-size:22px;
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--accent),
+            #4ccaff
+        );
+
+    box-shadow:
+        0 10px 30px
+        rgba(117,108,255,.28);
+}
+
+.brand-name{
+    font-size:19px;
+    font-weight:800;
+
+    letter-spacing:-.5px;
+}
+
+.brand-tagline{
+    margin-top:2px;
+
+    color:var(--muted);
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+   ========================================================= */
+
+.actions{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.header-btn{
+    width:40px;
+    height:40px;
+
+    display:grid;
+    place-items:center;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:12px;
+
+    color:var(--text);
+    background:var(--surface2);
+
+    cursor:pointer;
+
+    transition:
+        transform .18s var(--ease),
+        background .18s ease,
+        border-color .18s ease;
+}
+
+.header-btn:hover{
+    transform:translateY(-1px);
+
+    background:var(--surface3);
+
+    border-color:
+        rgba(117,108,255,.28);
+}
+
+.header-btn:active{
+    transform:scale(.92);
+}
+
+
+/* =========================================================
+   MODE MENU
+   ========================================================= */
+
+.mode-wrapper{
+    position:relative;
+}
+
+.mode-menu{
+    position:absolute;
+
+    top:49px;
+    right:0;
+
+    width:220px;
+
+    padding:8px;
+
+    background:
+        rgba(18,24,40,.96);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:18px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3);
+
+    backdrop-filter:blur(25px);
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:
+        translateY(-7px)
+        scale(.97);
+
+    transform-origin:
+        top right;
+
+    transition:
+        opacity .18s ease,
+        visibility .18s ease,
+        transform .18s var(--ease);
+
+    z-index:50;
+}
+
+body.light .mode-menu{
+    background:
+        rgba(255,255,255,.97);
+}
+
+.mode-menu.open{
+    opacity:1;
+    visibility:visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+.menu-title{
+    padding:8px 10px 7px;
+
+    color:var(--muted);
+
+    font-size:10px;
+    font-weight:800;
+
+    text-transform:uppercase;
+    letter-spacing:.8px;
+}
+
+.mode-option{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    gap:11px;
+
+    padding:11px 10px;
+
+    border:0;
+    border-radius:12px;
+
+    color:var(--text);
+
+    background:transparent;
+
+    cursor:pointer;
+
+    text-align:left;
+
+    transition:
+        background .16s ease,
+        transform .16s ease;
+}
+
+.mode-option:hover{
+    background:
+        rgba(117,108,255,.09);
+}
+
+.mode-option:active{
+    transform:scale(.98);
+}
+
+.mode-icon{
+    width:30px;
+    height:30px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:9px;
+
+    background:var(--surface3);
+
+    font-size:14px;
+}
+
+.mode-info{
+    flex:1;
+}
+
+.mode-name{
+    font-size:13px;
+    font-weight:750;
+}
+
+.mode-description{
+    margin-top:1px;
+
+    color:var(--muted);
+
+    font-size:9px;
+}
+
+.mode-check{
+    color:var(--accent2);
+
+    font-size:14px;
+
+    opacity:0;
+}
+
+.mode-option.active .mode-check{
+    opacity:1;
+}
+
+
+/* =========================================================
+   DISPLAY
+   ========================================================= */
+
+.display{
+    min-height:170px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+
+    padding:22px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:23px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--surface2),
+            rgba(117,108,255,.035)
+        );
+
+    overflow:hidden;
+}
+
+.expression{
+    min-height:27px;
+
+    color:var(--muted);
+
+    text-align:right;
+
+    font-size:16px;
+    line-height:1.5;
+
+    word-break:break-all;
+}
+
+.result-line{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+
+    gap:7px;
+
+    min-width:0;
+}
+
+.result{
+    max-width:100%;
+
+    color:var(--text);
+
+    text-align:right;
+
+    font-size:
+        clamp(35px,5vw,53px);
+
+    font-weight:700;
+
+    letter-spacing:-2.5px;
+
+    overflow-x:auto;
+
+    scrollbar-width:none;
+}
+
+.result::-webkit-scrollbar{
+    display:none;
+}
+
+.result.animate{
+    animation:
+        resultPop .23s var(--ease);
+}
+
+@keyframes resultPop{
+
+    0%{
+        opacity:.5;
+        transform:scale(.97);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.copy-btn{
+    width:36px;
+    height:36px;
+
+    flex:none;
+
+    display:grid;
+    place-items:center;
+
+    border:0;
+    border-radius:10px;
+
+    color:var(--muted);
+
+    background:transparent;
+
+    cursor:pointer;
+
+    transition:
+        color .16s ease,
+        background .16s ease,
+        transform .16s ease;
+}
+
+.copy-btn:hover{
+    color:var(--accent2);
+
+    background:
+        rgba(117,108,255,.08);
+}
+
+.copy-btn:active{
+    transform:scale(.9);
+}
+
+
+/* =========================================================
+   MEMORY
+   ========================================================= */
+
+.memory-row{
+    display:flex;
+
+    gap:6px;
+
+    margin:
+        13px 0 9px;
+}
+
+.memory-btn{
+    flex:1;
+
+    height:35px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:10px;
+
+    color:var(--muted);
+
+    background:var(--surface2);
+
+    font-size:10px;
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:
+        color .16s ease,
+        background .16s ease,
+        transform .16s ease;
+}
+
+.memory-btn:hover{
+    color:var(--text);
+    background:var(--surface3);
+}
+
+.memory-btn:active{
+    transform:scale(.96);
+}
+
+.memory-indicator{
+    width:36px;
+
+    display:grid;
+    place-items:center;
+
+    color:var(--success);
+
+    font-size:10px;
+    font-weight:800;
+
+    opacity:0;
+
+    transition:opacity .2s ease;
+}
+
+.memory-indicator.active{
+    opacity:1;
+}
+
+
+/* =========================================================
+   ADVANCED PANEL
+   ========================================================= */
+
+.advanced-panel{
+    display:none;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:7px;
+
+    margin-bottom:9px;
+
+    animation:
+        advancedIn .22s var(--ease);
+}
+
+.advanced-panel.visible{
+    display:grid;
+}
+
+@keyframes advancedIn{
+
+    from{
+        opacity:0;
+        transform:translateY(-5px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+/* =========================================================
+   CONVERTER PANEL
+   ========================================================= */
+
+.converter-panel{
+    display:none;
+
+    margin-bottom:9px;
+
+    padding:12px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:16px;
+
+    background:var(--surface2);
+
+    animation:
+        advancedIn .22s var(--ease);
+}
+
+.converter-panel.visible{
+    display:block;
+}
+
+.converter-title{
+    color:var(--muted);
+
+    font-size:10px;
+    font-weight:800;
+
+    margin-bottom:8px;
+}
+
+.converter-grid{
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:7px;
+}
+
+.converter-select,
+.converter-input{
+    width:100%;
+    height:39px;
+
+    padding:0 10px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:10px;
+
+    outline:none;
+
+    color:var(--text);
+
+    background:var(--surface3);
+
+    font-size:11px;
+}
+
+.converter-input{
+    margin-top:7px;
+}
+
+
+/* =========================================================
+   PROGRAMMER PANEL
+   ========================================================= */
+
+.programmer-panel{
+    display:none;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:7px;
+
+    margin-bottom:9px;
+
+    animation:
+        advancedIn .22s var(--ease);
+}
+
+.programmer-panel.visible{
+    display:grid;
+}
+
+.base-bar{
+    grid-column:1/-1;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:5px;
+
+    padding:4px;
+
+    background:var(--surface2);
+
+    border-radius:11px;
+}
+
+.base-btn{
+    height:29px;
+
+    border:0;
+
+    border-radius:8px;
+
+    color:var(--muted);
+
+    background:transparent;
+
+    font-size:9px;
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.base-btn.active{
+    color:white;
+
+    background:var(--accent);
+}
+
+
+/* =========================================================
+   KEYPAD
+   ========================================================= */
+
+.keypad{
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:9px;
+}
+
+.key{
+    height:58px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:16px;
+
+    color:var(--text);
+
+    background:var(--key);
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    user-select:none;
+
+    transition:
+        transform .1s ease,
+        background .16s ease,
+        border-color .16s ease,
+        box-shadow .16s ease;
+}
+
+.key:hover{
+    background:var(--key-hover);
+
+    border-color:
+        rgba(117,108,255,.15);
+
+    transform:translateY(-1px);
+}
+
+.key:active{
+    transform:scale(.94);
+
+    background:var(--key-pressed);
+}
+
+.key.operator{
+    color:var(--accent2);
+
+    font-weight:800;
+}
+
+.key.function{
+    color:var(--accent2);
+
+    font-size:12px;
+
+    font-weight:750;
+}
+
+.key.clear{
+    color:var(--danger);
+
+    font-weight:800;
+}
+
+.key.equal{
+    color:white;
+
+    border-color:transparent;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent2)
+        );
+
+    box-shadow:
+        0 10px 25px
+        rgba(117,108,255,.23);
+
+    font-size:22px;
+
+    font-weight:850;
+}
+
+.key.equal:hover{
+    background:
+        linear-gradient(
+            135deg,
+            #827aff,
+            #aaa6ff
+        );
+}
+
+.key.zero{
+    grid-column:span 2;
+}
+
+
+/* =========================================================
+   HISTORY
+   ========================================================= */
+
+.history{
+    min-width:0;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:25px 20px;
+
+    border-left:
+        1px solid var(--border);
+
+    background:
+        rgba(0,0,0,.045);
+}
+
+.history-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:15px;
+}
+
+.history-title{
+    font-size:17px;
+    font-weight:800;
+}
+
+.clear-history{
+    border:0;
+
+    color:var(--muted);
+
+    background:transparent;
+
+    font-size:10px;
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.clear-history:hover{
+    color:var(--danger);
+}
+
+.history-list{
+    flex:1;
+
+    overflow-y:auto;
+
+    scrollbar-width:thin;
+}
+
+.empty{
+    margin-top:85px;
+
+    color:var(--muted);
+
+    text-align:center;
+
+    font-size:12px;
+
+    line-height:1.7;
+}
+
+.history-item{
+    position:relative;
+
+    padding:13px 4px;
+
+    border-bottom:
+        1px solid var(--border);
+
+    cursor:pointer;
+
+    transition:
+        background .16s ease,
+        transform .16s ease;
+}
+
+.history-item:hover{
+    background:
+        rgba(117,108,255,.04);
+
+    transform:translateX(2px);
+}
+
+.history-expression{
+    padding-right:20px;
+
+    color:var(--muted);
+
+    font-size:11px;
+
+    word-break:break-all;
+}
+
+.history-result{
+    margin-top:4px;
+
+    color:var(--text);
+
+    font-size:16px;
+
+    font-weight:750;
+
+    word-break:break-all;
+}
+
+.delete-history{
+    position:absolute;
+
+    right:0;
+    top:11px;
+
+    width:22px;
+    height:22px;
+
+    display:grid;
+    place-items:center;
+
+    border:0;
+    border-radius:7px;
+
+    color:var(--muted);
+
+    background:transparent;
+
+    opacity:0;
+
+    cursor:pointer;
+}
+
+.history-item:hover
+.delete-history{
+    opacity:1;
+}
+
+.delete-history:hover{
+    color:var(--danger);
+
+    background:
+        rgba(255,96,125,.08);
+}
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:22px;
+
+    padding:
+        10px 15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:12px;
+
+    color:var(--text);
+
+    background:var(--surface);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+
+    font-size:11px;
+    font-weight:750;
+
+    opacity:0;
+    pointer-events:none;
+
+    transform:
+        translate(-50%,15px)
+        scale(.97);
+
+    transition:
+        opacity .2s ease,
+        transform .2s var(--ease);
+
+    z-index:100;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+        translate(-50%,0)
+        scale(1);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media(max-width:900px){
+
+    body{
+        padding:10px;
+
+        align-items:flex-start;
+    }
+
+    .app{
+        grid-template-columns:1fr;
+
+        border-radius:25px;
+    }
+
+    .history{
+        min-height:270px;
+
+        border-left:0;
+
+        border-top:
+            1px solid var(--border);
+    }
+}
+
+
+@media(max-width:560px){
+
+    .main{
+        padding:14px;
+    }
+
+    .brand-tagline{
+        display:none;
+    }
+
+    .logo{
+        width:42px;
+        height:42px;
+    }
+
+    .brand-name{
+        font-size:17px;
+    }
+
+    .display{
+        min-height:140px;
+
+        padding:17px;
+    }
+
+    .key{
+        height:54px;
+
+        border-radius:13px;
+    }
+
+    .advanced-panel{
+        gap:5px;
+    }
+
+    .mode-menu{
+        width:205px;
+    }
+}
+
+
+@media(max-width:380px){
+
+    .header-btn{
+        width:37px;
+        height:37px;
+    }
+
+    .key{
+        height:51px;
+    }
+
+    .keypad{
+        gap:6px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms !important;
+        transition-duration:.01ms !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+<main class="main">
+
+    <!-- ===================================================
+         HEADER
+         =================================================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="logo">
+                ∑
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Quantix
+                </div>
+
+                <div class="brand-tagline">
+                    Smart • Fast • Precise
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="actions">
+
+            <!-- MODE MENU -->
+
+            <div class="mode-wrapper">
+
+                <button
+                    id="modeButton"
+                    class="header-btn"
+                    title="Calculator modes"
+                    aria-label="Calculator modes"
+                >
+                    ⋮
+                </button>
+
+
+                <div
+                    id="modeMenu"
+                    class="mode-menu"
+                >
+
+                    <div class="menu-title">
+                        Calculator mode
+                    </div>
+
+
+                    <button
+                        class="mode-option active"
+                        data-mode="normal"
+                    >
+
+                        <span class="mode-icon">
+                            🧮
+                        </span>
+
+                        <span class="mode-info">
+
+                            <span class="mode-name">
+                                Normal
+                            </span>
+
+                            <span class="mode-description">
+                                Simple everyday calculations
+                            </span>
+
+                        </span>
+
+                        <span class="mode-check">
+                            ✓
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="mode-option"
+                        data-mode="scientific"
+                    >
+
+                        <span class="mode-icon">
+                            ∑
+                        </span>
+
+                        <span class="mode-info">
+
+                            <span class="mode-name">
+                                Scientific
+                            </span>
+
+                            <span class="mode-description">
+                                Advanced mathematics
+                            </span>
+
+                        </span>
+
+                        <span class="mode-check">
+                            ✓
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="mode-option"
+                        data-mode="programmer"
+                    >
+
+                        <span class="mode-icon">
+                            #
+                        </span>
+
+                        <span class="mode-info">
+
+                            <span class="mode-name">
+                                Programmer
+                            </span>
+
+                            <span class="mode-description">
+                                Binary, hex & bitwise
+                            </span>
+
+                        </span>
+
+                        <span class="mode-check">
+                            ✓
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="mode-option"
+                        data-mode="converter"
+                    >
+
+                        <span class="mode-icon">
+                            ⇄
+                        </span>
+
+                        <span class="mode-info">
+
+                            <span class="mode-name">
+                                Converter
+                            </span>
+
+                            <span class="mode-description">
+                                Quick unit conversion
+                            </span>
+
+                        </span>
+
+                        <span class="mode-check">
+                            ✓
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- THEME -->
+
+            <button
+                id="themeButton"
+                class="header-btn"
+                title="Change theme"
+                aria-label="Change theme"
+            >
+                ◐
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ===================================================
+         DISPLAY
+         =================================================== -->
+
+    <section class="display">
+
+        <div
+            id="expression"
+            class="expression"
+        ></div>
+
+        <div class="result-line">
+
+            <div
+                id="result"
+                class="result"
+            >
+                0
+            </div>
+
+            <button
+                id="copyButton"
+                class="copy-btn"
+                title="Copy result"
+            >
+                ⧉
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         MEMORY
+         =================================================== -->
+
+    <div class="memory-row">
+
+        <button
+            class="memory-btn"
+            data-memory="MC"
+        >
+            MC
+        </button>
+
+        <button
+            class="memory-btn"
+            data-memory="MR"
+        >
+            MR
+        </button>
+
+        <button
+            class="memory-btn"
+            data-memory="M+"
+        >
+            M+
+        </button>
+
+        <button
+            class="memory-btn"
+            data-memory="M-"
+        >
+            M−
+        </button>
+
+        <div
+            id="memoryIndicator"
+            class="memory-indicator"
+        >
+            M
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         SCIENTIFIC
+         =================================================== -->
+
+    <section
+        id="scientificPanel"
+        class="advanced-panel"
+    >
+
+        <button class="key function" data-value="sin(">
+            sin
+        </button>
+
+        <button class="key function" data-value="cos(">
+            cos
+        </button>
+
+        <button class="key function" data-value="tan(">
+            tan
+        </button>
+
+        <button class="key function" data-value="asin(">
+            sin⁻¹
+        </button>
+
+        <button class="key function" data-value="acos(">
+            cos⁻¹
+        </button>
+
+        <button class="key function" data-value="atan(">
+            tan⁻¹
+        </button>
+
+        <button class="key function" data-value="log(">
+            log
+        </button>
+
+        <button class="key function" data-value="ln(">
+            ln
+        </button>
+
+        <button class="key function" data-value="sqrt(">
+            √
+        </button>
+
+        <button class="key function" data-value="cbrt(">
+            ∛
+        </button>
+
+        <button class="key function" data-value="^2">
+            x²
+        </button>
+
+        <button class="key function" data-value="^3">
+            x³
+        </button>
+
+        <button class="key function" data-value="^">
+            xʸ
+        </button>
+
+        <button class="key function" data-value="!">
+            n!
+        </button>
+
+        <button class="key function" data-value="π">
+            π
+        </button>
+
+    </section>
+
+
+    <!-- ===================================================
+         PROGRAMMER
+         =================================================== -->
+
+    <section
+        id="programmerPanel"
+        class="programmer-panel"
+    >
+
+        <div class="base-bar">
+
+            <button
+                class="base-btn active"
+                data-base="DEC"
+            >
+                DEC
+            </button>
+
+            <button
+                class="base-btn"
+                data-base="BIN"
+            >
+                BIN
+            </button>
+
+            <button
+                class="base-btn"
+                data-base="OCT"
+            >
+                OCT
+            </button>
+
+            <button
+                class="base-btn"
+                data-base="HEX"
+            >
+                HEX
+            </button>
+
+        </div>
+
+        <button
+            class="key function"
+            data-value="&"
+        >
+            AND
+        </button>
+
+        <button
+            class="key function"
+            data-value="|"
+        >
+            OR
+        </button>
+
+        <button
+            class="key function"
+            data-value="^"
+        >
+            XOR
+        </button>
+
+        <button
+            class="key function"
+            data-value="~"
+        >
+            NOT
+        </button>
+
+        <button
+            class="key function"
+            data-value="<<"
+        >
+            LShift
+        </button>
+
+        <button
+            class="key function"
+            data-value=">>"
+        >
+            RShift
+        </button>
+
+        <button
+            class="key function"
+            data-value="0x"
+        >
+            HEX
+        </button>
+
+        <button
+            class="key function"
+            data-value="0b"
+        >
+            BIN
+        </button>
+
+    </section>
+
+
+    <!-- ===================================================
+         CONVERTER
+         =================================================== -->
+
+    <section
+        id="converterPanel"
+        class="converter-panel"
+    >
+
+        <div class="converter-title">
+            Quick Unit Converter
+        </div>
+
+        <div class="converter-grid">
+
+            <select
+                id="converterType"
+                class="converter-select"
+            >
+                <option value="length">
+                    Length
+                </option>
+
+                <option value="weight">
+                    Weight
+                </option>
+
+                <option value="temperature">
+                    Temperature
+                </option>
+            </select>
+
+            <select
+                id="converterFrom"
+                class="converter-select"
+            ></select>
+
+        </div>
+
+        <input
+            id="converterInput"
+            class="converter-input"
+            type="number"
+            placeholder="Enter value..."
+        >
+
+        <div
+            id="converterOutput"
+            style="
+                margin-top:8px;
+                color:var(--text);
+                font-size:14px;
+                font-weight:750;
+            "
+        >
+            —
+        </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         KEYPAD
+         =================================================== -->
+
+    <section class="keypad">
+
+        <button
+            class="key clear"
+            data-action="clear"
+        >
+            AC
+        </button>
+
+        <button
+            class="key"
+            data-action="backspace"
+        >
+            ⌫
+        </button>
+
+        <button
+            class="key"
+            data-value="%"
+        >
+            %
+        </button>
+
+        <button
+            class="key operator"
+            data-value="/"
+        >
+            ÷
+        </button>
+
+
+        <button class="key" data-value="7">
+            7
+        </button>
+
+        <button class="key" data-value="8">
+            8
+        </button>
+
+        <button class="key" data-value="9">
+            9
+        </button>
+
+        <button
+            class="key operator"
+            data-value="*"
+        >
+            ×
+        </button>
+
+
+        <button class="key" data-value="4">
+            4
+        </button>
+
+        <button class="key" data-value="5">
+            5
+        </button>
+
+        <button class="key" data-value="6">
+            6
+        </button>
+
+        <button
+            class="key operator"
+            data-value="-"
+        >
+            −
+        </button>
+
+
+        <button class="key" data-value="1">
+            1
+        </button>
+
+        <button class="key" data-value="2">
+            2
+        </button>
+
+        <button class="key" data-value="3">
+            3
+        </button>
+
+        <button
+            class="key operator"
+            data-value="+"
+        >
+            +
+        </button>
+
+
+        <button
+            class="key zero"
+            data-value="0"
+        >
+            0
+        </button>
+
+        <button
+            class="key"
+            data-value="."
+        >
+            .
+        </button>
+
+        <button
+            class="key equal"
+            data-action="calculate"
+        >
+            =
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     HISTORY
+     ===================================================== -->
+
+<aside class="history">
+
+    <div class="history-header">
+
+        <div class="history-title">
+            History
+        </div>
+
+        <button
+            id="clearHistory"
+            class="clear-history"
+        >
+            Clear all
+        </button>
+
+    </div>
+
+    <div
+        id="historyList"
+        class="history-list"
+    ></div>
+
+</aside>
+
+</div>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script>
+"use strict";
+
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
+
+const expressionEl =
+    document.getElementById("expression");
+
+const resultEl =
+    document.getElementById("result");
+
+const modeButton =
+    document.getElementById("modeButton");
+
+const modeMenu =
+    document.getElementById("modeMenu");
+
+const scientificPanel =
+    document.getElementById("scientificPanel");
+
+const programmerPanel =
+    document.getElementById("programmerPanel");
+
+const converterPanel =
+    document.getElementById("converterPanel");
+
+const historyList =
+    document.getElementById("historyList");
+
+const toast =
+    document.getElementById("toast");
+
+const memoryIndicator =
+    document.getElementById("memoryIndicator");
+
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+let expression = "";
+let result = "";
+
+let currentMode = "normal";
+
+let angleMode = "DEG";
+
+let memory = 0;
+let hasMemory = false;
+
+let programmerBase = "DEC";
+
+let history =
+    JSON.parse(
+        localStorage.getItem(
+            "quantixHistory"
+        ) || "[]"
+    );
+
+
+/* =========================================================
+   DISPLAY
+   ========================================================= */
+
+function updateDisplay(animated = false){
+
+    expressionEl.textContent =
+        expression;
+
+    resultEl.textContent =
+        result ||
+        expression ||
+        "0";
+
+    if(animated){
+
+        resultEl.classList.remove(
+            "animate"
+        );
+
+        void resultEl.offsetWidth;
+
+        resultEl.classList.add(
+            "animate"
+        );
+    }
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+function insert(value){
+
+    /*
+       Start fresh when typing a new number
+       after a completed calculation.
+    */
+
+    if(result && !expression){
+
+        if(
+            /^[0-9.]$/.test(value) ||
+            value === "π" ||
+            value === "e" ||
+            value.includes("(")
+        ){
+            result = "";
+        }else{
+            expression = result;
+            result = "";
+        }
+    }
+
+    expression += value;
+
+    updateDisplay();
+}
+
+
+/* =========================================================
+   CLEAR
+   ========================================================= */
+
+function clearAll(){
+
+    expression = "";
+    result = "";
+
+    updateDisplay();
+}
+
+
+/* =========================================================
+   BACKSPACE
+   ========================================================= */
+
+function backspace(){
+
+    if(result && !expression){
+
+        result = "";
+
+        updateDisplay();
+
+        return;
+    }
+
+    expression =
+        expression.slice(0,-1);
+
+    updateDisplay();
+}
+
+
+/* =========================================================
+   FACTORIAL
+   ========================================================= */
+
+function factorial(n){
+
+    if(
+        n < 0 ||
+        !Number.isInteger(n)
+    ){
+        throw new Error(
+            "Invalid factorial"
+        );
+    }
+
+    if(n > 170){
+        throw new Error(
+            "Number too large"
+        );
+    }
+
+    let total = 1;
+
+    for(
+        let i = 2;
+        i <= n;
+        i++
+    ){
+        total *= i;
+    }
+
+    return total;
+}
+
+
+/* =========================================================
+   SAFE MATH ENGINE
+   ========================================================= */
+
+function evaluateExpression(input){
+
+    let x = input;
+
+    /*
+       Symbols
+    */
+
+    x = x.replaceAll("×","*");
+    x = x.replaceAll("÷","/");
+    x = x.replaceAll("π","Math.PI");
+
+    /*
+       Constants
+    */
+
+    x = x.replace(
+        /\be\b/g,
+        "Math.E"
+    );
+
+
+    /*
+       Functions
+    */
+
+    x = x.replace(
+        /sqrt\(/g,
+        "Math.sqrt("
+    );
+
+    x = x.replace(
+        /cbrt\(/g,
+        "Math.cbrt("
+    );
+
+    x = x.replace(
+        /abs\(/g,
+        "Math.abs("
+    );
+
+    x = x.replace(
+        /ln\(/g,
+        "Math.log("
+    );
+
+    x = x.replace(
+        /log\(/g,
+        "Math.log10("
+    );
+
+
+    /*
+       Trigonometry
+    */
+
+    if(angleMode === "DEG"){
+
+        x = x.replace(
+            /sin\(/g,
+            "(Math.sin(Math.PI/180*"
+        );
+
+        x = x.replace(
+            /cos\(/g,
+            "(Math.cos(Math.PI/180*"
+        );
+
+        x = x.replace(
+            /tan\(/g,
+            "(Math.tan(Math.PI/180*"
+        );
+
+        /*
+           Inverse trig
+        */
+
+        x = x.replace(
+            /asin\(/g,
+            "(180/Math.PI)*Math.asin("
+        );
+
+        x = x.replace(
+            /acos\(/g,
+            "(180/Math.PI)*Math.acos("
+        );
+
+        x = x.replace(
+            /atan\(/g,
+            "(180/Math.PI)*Math.atan("
+        );
+
+    }else{
+
+        x = x.replace(
+            /sin\(/g,
+            "Math.sin("
+        );
+
+        x = x.replace(
+            /cos\(/g,
+            "Math.cos("
+        );
+
+        x = x.replace(
+            /tan\(/g,
+            "Math.tan("
+        );
+
+        x = x.replace(
+            /asin\(/g,
+            "Math.asin("
+        );
+
+        x = x.replace(
+            /acos\(/g,
+            "Math.acos("
+        );
+
+        x = x.replace(
+            /atan\(/g,
+            "Math.atan("
+        );
+    }
+
+
+    /*
+       Powers
+    */
+
+    x = x.replaceAll(
+        "^",
+        "**"
+    );
+
+
+    /*
+       Percentage
+    */
+
+    x = x.replace(
+        /(\d+(?:\.\d+)?)%/g,
+        "($1/100)"
+    );
+
+
+    /*
+       Factorial
+    */
+
+    const factorialPattern =
+        /(\d+(?:\.\d+)?)!/g;
+
+    while(
+        factorialPattern.test(x)
+    ){
+
+        x = x.replace(
+            factorialPattern,
+            "factorial($1)"
+        );
+    }
+
+
+    /*
+       Safety whitelist
+    */
+
+    if(
+        !/^[0-9+\-*/().,\sA-Za-z_]+$/.test(x)
+    ){
+        throw new Error(
+            "Invalid expression"
+        );
+    }
+
+
+    /*
+       Execute
+    */
+
+    const fn =
+        new Function(
+            "factorial",
+            `"use strict"; return (${x});`
+        );
+
+    const value =
+        fn(factorial);
+
+
+    if(
+        typeof value !== "number" ||
+        !Number.isFinite(value)
+    ){
+        throw new Error(
+            "Math error"
+        );
+    }
+
+
+    /*
+       Remove floating point noise
+    */
+
+    const cleaned =
+        Math.abs(value) < 1e-12
+            ? 0
+            : value;
+
+
+    return formatNumber(cleaned);
+}
+
+
+/* =========================================================
+   FORMAT
+   ========================================================= */
+
+function formatNumber(value){
+
+    if(Number.isInteger(value)){
+
+        return value.toLocaleString(
+            "en-US",
+            {
+                useGrouping:false
+            }
+        );
+    }
+
+    return Number(
+        value.toPrecision(12)
+    ).toString();
+}
+
+
+/* =========================================================
+   CALCULATE
+   ========================================================= */
+
+function calculate(){
+
+    if(!expression.trim())
+        return;
+
+    try{
+
+        const original =
+            expression;
+
+        const calculated =
+            evaluateExpression(
+                expression
+            );
+
+        result =
+            calculated;
+
+        expression = "";
+
+        addHistory(
+            original,
+            calculated
+        );
+
+        updateDisplay(true);
+
+    }catch{
+
+        showError();
+    }
+}
+
+
+/* =========================================================
+   ERROR
+   ========================================================= */
+
+function showError(){
+
+    const previous =
+        resultEl.textContent;
+
+    resultEl.textContent =
+        "Error";
+
+    setTimeout(
+        () => {
+
+            resultEl.textContent =
+                previous || "0";
+
+        },
+        900
+    );
+}
+
+
+/* =========================================================
+   HISTORY
+   ========================================================= */
+
+function addHistory(exp,res){
+
+    history.unshift({
+
+        id:Date.now(),
+
+        expression:exp,
+
+        result:res
+    });
+
+    history =
+        history.slice(0,50);
+
+    saveHistory();
+
+    renderHistory();
+}
+
+
+function saveHistory(){
+
+    localStorage.setItem(
+        "quantixHistory",
+        JSON.stringify(history)
+    );
+}
+
+
+function renderHistory(){
+
+    if(!history.length){
+
+        historyList.innerHTML = `
+            <div class="empty">
+                Your calculations<br>
+                will appear here
+            </div>
+        `;
+
+        return;
+    }
+
+
+    historyList.innerHTML =
+        history.map(item => `
+
+            <div
+                class="history-item"
+                data-id="${item.id}"
+            >
+
+                <button
+                    class="delete-history"
+                    data-delete="${item.id}"
+                    title="Delete"
+                >
+                    ×
+                </button>
+
+                <div class="history-expression">
+                    ${escapeHTML(
+                        item.expression
+                    )}
+                </div>
+
+                <div class="history-result">
+                    = ${escapeHTML(
+                        item.result
+                    )}
+                </div>
+
+            </div>
+
+        `).join("");
+}
+
+
+function escapeHTML(value){
+
+    return String(value)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+}
+
+
+/* =========================================================
+   HISTORY EVENTS
+   ========================================================= */
+
+historyList.addEventListener(
+    "click",
+    event => {
+
+        const deleteButton =
+            event.target.closest(
+                "[data-delete]"
+            );
+
+
+        if(deleteButton){
+
+            const id =
+                Number(
+                    deleteButton.dataset.delete
+                );
+
+            history =
+                history.filter(
+                    item =>
+                        item.id !== id
+                );
+
+            saveHistory();
+
+            renderHistory();
+
+            return;
+        }
+
+
+        const item =
+            event.target.closest(
+                ".history-item"
+            );
+
+        if(!item)
+            return;
+
+
+        const id =
+            Number(
+                item.dataset.id
+            );
+
+        const selected =
+            history.find(
+                item =>
+                    item.id === id
+            );
+
+        if(!selected)
+            return;
+
+
+        expression =
+            selected.result;
+
+        result = "";
+
+        updateDisplay(true);
+    }
+);
+
+
+/* =========================================================
+   CLEAR HISTORY
+   ========================================================= */
+
+document
+    .getElementById(
+        "clearHistory"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            history = [];
+
+            saveHistory();
+
+            renderHistory();
+
+            showToast(
+                "History cleared"
+            );
+        }
+    );
+
+
+/* =========================================================
+   MODE MENU
+   ========================================================= */
+
+modeButton.addEventListener(
+    "click",
+    event => {
+
+        event.stopPropagation();
+
+        modeMenu.classList.toggle(
+            "open"
+        );
+    }
+);
+
+
+/*
+   Close when clicking outside
+*/
+
+document.addEventListener(
+    "click",
+    event => {
+
+        if(
+            !event.target.closest(
+                ".mode-wrapper"
+            )
+        ){
+
+            modeMenu.classList.remove(
+                "open"
+            );
+        }
+    }
+);
+
+
+/* =========================================================
+   MODE SWITCH
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        ".mode-option"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(
+                        ".mode-option"
+                    )
+                    .forEach(
+                        option =>
+                            option.classList.remove(
+                                "active"
+                            )
+                    );
+
+                button.classList.add(
+                    "active"
+                );
+
+                currentMode =
+                    button.dataset.mode;
+
+
+                scientificPanel
+                    .classList.toggle(
+                        "visible",
+                        currentMode ===
+                            "scientific"
+                    );
+
+
+                programmerPanel
+                    .classList.toggle(
+                        "visible",
+                        currentMode ===
+                            "programmer"
+                    );
+
+
+                converterPanel
+                    .classList.toggle(
+                        "visible",
+                        currentMode ===
+                            "converter"
+                    );
+
+
+                modeMenu.classList.remove(
+                    "open"
+                );
+
+
+                showToast(
+                    currentMode
+                        .charAt(0)
+                        .toUpperCase()
+                        +
+                        currentMode.slice(1)
+                        +
+                        " mode"
+                );
+            }
+        );
+    });
+
+
+/* =========================================================
+   DATA VALUE BUTTONS
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        "[data-value]"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                insert(
+                    button.dataset.value
+                );
+            }
+        );
+    });
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        "[data-action]"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                const action =
+                    button.dataset.action;
+
+                if(
+                    action === "clear"
+                ){
+                    clearAll();
+                }
+
+                if(
+                    action === "backspace"
+                ){
+                    backspace();
+                }
+
+                if(
+                    action === "calculate"
+                ){
+                    calculate();
+                }
+            }
+        );
+    });
+
+
+/* =========================================================
+   KEYBOARD
+   ========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        const key =
+            event.key;
+
+
+        if(
+            /^[0-9]$/.test(key)
+        ){
+
+            insert(key);
+
+            return;
+        }
+
+
+        if(
+            [
+                "+",
+                "-",
+                "*",
+                "/",
+                "%",
+                ".",
+                "(",
+                ")",
+                "^"
+            ].includes(key)
+        ){
+
+            insert(key);
+
+            return;
+        }
+
+
+        if(
+            key === "Enter" ||
+            key === "="
+        ){
+
+            event.preventDefault();
+
+            calculate();
+
+            return;
+        }
+
+
+        if(
+            key === "Backspace"
+        ){
+
+            backspace();
+
+            return;
+        }
+
+
+        if(
+            key === "Escape"
+        ){
+
+            clearAll();
+
+            modeMenu.classList.remove(
+                "open"
+            );
+
+            return;
+        }
+    }
+);
+
+
+/* =========================================================
+   MEMORY
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        "[data-memory]"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                const action =
+                    button.dataset.memory;
+
+
+                const current =
+                    parseFloat(
+                        result ||
+                        expression ||
+                        "0"
+                    );
+
+
+                if(action === "MC"){
+
+                    memory = 0;
+
+                    hasMemory = false;
+
+                    showToast(
+                        "Memory cleared"
+                    );
+                }
+
+
+                if(action === "MR"){
+
+                    if(hasMemory){
+
+                        insert(
+                            formatNumber(
+                                memory
+                            )
+                        );
+
+                    }else{
+
+                        showToast(
+                            "Memory is empty"
+                        );
+                    }
+                }
+
+
+                if(action === "M+"){
+
+                    if(
+                        Number.isFinite(
+                            current
+                        )
+                    ){
+
+                        memory += current;
+
+                        hasMemory = true;
+
+                        showToast(
+                            "Added to memory"
+                        );
+                    }
+                }
+
+
+                if(action === "M-"){
+
+                    if(
+                        Number.isFinite(
+                            current
+                        )
+                    ){
+
+                        memory -= current;
+
+                        hasMemory = true;
+
+                        showToast(
+                            "Subtracted from memory"
+                        );
+                    }
+                }
+
+
+                updateMemory();
+            }
+        );
+    });
+
+
+function updateMemory(){
+
+    memoryIndicator
+        .classList.toggle(
+            "active",
+            hasMemory
+        );
+}
+
+
+/* =========================================================
+   COPY
+   ========================================================= */
+
+document
+    .getElementById(
+        "copyButton"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const value =
+                result ||
+                expression;
+
+            if(!value)
+                return;
+
+            try{
+
+                await navigator.clipboard
+                    .writeText(value);
+
+                showToast(
+                    "Copied ✓"
+                );
+
+            }catch{
+
+                showToast(
+                    "Copy unavailable"
+                );
+            }
+        }
+    );
+
+
+/* =========================================================
+   THEME
+   ========================================================= */
+
+function setTheme(theme){
+
+    if(theme === "light"){
+
+        document.body
+            .classList.add(
+                "light"
+            );
+
+        return;
+    }
+
+
+    if(theme === "dark"){
+
+        document.body
+            .classList.remove(
+                "light"
+            );
+
+        return;
+    }
+
+
+    const light =
+        window.matchMedia(
+            "(prefers-color-scheme: light)"
+        ).matches;
+
+    document.body
+        .classList.toggle(
+            "light",
+            light
+        );
+}
+
+
+let savedTheme =
+    localStorage.getItem(
+        "quantixTheme"
+    ) || "dark";
+
+
+setTheme(savedTheme);
+
+
+/*
+   Theme button cycles:
+
+   Dark → Light → System
+*/
+
+document
+    .getElementById(
+        "themeButton"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            const themes =
+                [
+                    "dark",
+                    "light",
+                    "system"
+                ];
+
+            const index =
+                themes.indexOf(
+                    savedTheme
+                );
+
+            savedTheme =
+                themes[
+                    (index + 1)
+                    % themes.length
+                ];
+
+            localStorage.setItem(
+                "quantixTheme",
+                savedTheme
+            );
+
+            setTheme(
+                savedTheme
+            );
+
+            showToast(
+                "Theme: " +
+                savedTheme
+            );
+        }
+    );
+
+
+/* =========================================================
+   SYSTEM THEME
+   ========================================================= */
+
+window
+    .matchMedia(
+        "(prefers-color-scheme: light)"
+    )
+    .addEventListener(
+        "change",
+        () => {
+
+            if(
+                savedTheme === "system"
+            ){
+
+                setTheme("system");
+            }
+        }
+    );
+
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+
+let toastTimer;
+
+function showToast(message){
+
+    toast.textContent =
+        message;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        toastTimer
+    );
+
+    toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            1400
+        );
+}
+
+
+/* =========================================================
+   PROGRAMMER BASE UI
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        ".base-btn"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                document
+                    .querySelectorAll(
+                        ".base-btn"
+                    )
+                    .forEach(
+                        btn =>
+                            btn.classList.remove(
+                                "active"
+                            )
+                    );
+
+                button.classList.add(
+                    "active"
+                );
+
+                programmerBase =
+                    button.dataset.base;
+
+                showToast(
+                    "Base: " +
+                    programmerBase
+                );
+            }
+        );
+    });
+
+
+/* =========================================================
+   CONVERTER
+   ========================================================= */
+
+const converterType =
+    document.getElementById(
+        "converterType"
+    );
+
+const converterFrom =
+    document.getElementById(
+        "converterFrom"
+    );
+
+const converterInput =
+    document.getElementById(
+        "converterInput"
+    );
+
+const converterOutput =
+    document.getElementById(
+        "converterOutput"
+    );
+
+
+const units = {
+
+    length:[
+        ["Meters","m"],
+        ["Kilometers","km"],
+        ["Centimeters","cm"],
+        ["Miles","mi"],
+        ["Feet","ft"],
+        ["Inches","in"]
+    ],
+
+    weight:[
+        ["Kilograms","kg"],
+        ["Grams","g"],
+        ["Pounds","lb"],
+        ["Ounces","oz"]
+    ],
+
+    temperature:[
+        ["Celsius","C"],
+        ["Fahrenheit","F"],
+        ["Kelvin","K"]
+    ]
+};
+
+
+function loadUnits(){
+
+    converterFrom.innerHTML =
+        units[
+            converterType.value
+        ]
+        .map(
+            unit =>
+                `<option value="${unit[1]}">
+                    ${unit[0]}
+                </option>`
+        )
+        .join("");
+
+    convertUnit();
+}
+
+
+function convertUnit(){
+
+    const value =
+        Number(
+            converterInput.value
+        );
+
+    if(!Number.isFinite(value)){
+
+        converterOutput.textContent =
+            "—";
+
+        return;
+    }
+
+
+    const type =
+        converterType.value;
+
+    const from =
+        converterFrom.value;
+
+
+    if(type === "temperature"){
+
+        /*
+           Celsius base
+        */
+
+        let celsius;
+
+        if(from === "C")
+            celsius = value;
+
+        if(from === "F")
+            celsius =
+                (value - 32)
+                * 5 / 9;
+
+        if(from === "K")
+            celsius =
+                value - 273.15;
+
+
+        converterOutput.textContent =
+            `${formatNumber(celsius)}
+             °C`;
+
+        return;
+    }
+
+
+    const lengthRates = {
+
+        m:1,
+        km:1000,
+        cm:.01,
+        mi:1609.344,
+        ft:.3048,
+        in:.0254
+    };
+
+
+    const weightRates = {
+
+        kg:1,
+        g:.001,
+        lb:.45359237,
+        oz:.0283495231
+    };
+
+
+    const rates =
+        type === "length"
+            ? lengthRates
+            : weightRates;
+
+
+    const baseValue =
+        value * rates[from];
+
+
+    const results =
+        Object.entries(rates)
+            .map(
+                ([unit,rate]) =>
+                    `${formatNumber(
+                        baseValue / rate
+                    )} ${unit}`
+            );
+
+
+    converterOutput.textContent =
+        results.join("  •  ");
+}
+
+
+converterType.addEventListener(
+    "change",
+    loadUnits
+);
+
+converterFrom.addEventListener(
+    "change",
+    convertUnit
+);
+
+converterInput.addEventListener(
+    "input",
+    convertUnit
+);
+
+
+/* =========================================================
+   INIT
+   ========================================================= */
+
+loadUnits();
+
+renderHistory();
+
+updateMemory();
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
